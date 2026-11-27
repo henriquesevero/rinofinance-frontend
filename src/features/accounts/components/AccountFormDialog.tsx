@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { ImagePlus, X } from "lucide-react"
 import { toast } from "sonner"
+import { HexColorInput } from "@/components/HexColorInput"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
@@ -137,7 +138,7 @@ export function AccountFormDialog({ open, onOpenChange, initial, onSubmit }: Acc
           <div className="flex flex-col gap-2">
             <Label>Cor</Label>
             <p className="text-xs text-muted-foreground">Usada quando não há imagem enviada.</p>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {COLOR_PRESETS.map((preset) => (
                 <button
                   key={preset}
@@ -155,6 +156,7 @@ export function AccountFormDialog({ open, onOpenChange, initial, onSubmit }: Acc
                 className="size-7 cursor-pointer rounded-full border-0 bg-transparent p-0"
                 aria-label="Cor personalizada"
               />
+              <HexColorInput value={color} onChange={setColor} />
             </div>
           </div>
           <DialogFooter>

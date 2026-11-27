@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { ImagePlus, Trash2 } from "lucide-react"
+import { HexColorInput } from "@/components/HexColorInput"
 import { Button } from "@/components/ui/button"
 import { ConfirmDialog } from "@/components/ConfirmDialog"
 import {
@@ -228,7 +229,7 @@ export function CardFormDialog({ open, onOpenChange, initial, onSubmit, onDelete
 
           <div className="flex flex-col gap-1.5">
             <Label>Cor do cartão</Label>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {COLOR_PRESETS.map((preset) => (
                 <button
                   key={preset.value}
@@ -247,6 +248,7 @@ export function CardFormDialog({ open, onOpenChange, initial, onSubmit, onDelete
                 className="size-6 cursor-pointer rounded-full border-0 bg-transparent p-0"
                 aria-label="Escolher cor personalizada"
               />
+              <HexColorInput value={color} onChange={setColor} />
             </div>
           </div>
 
